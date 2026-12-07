@@ -185,7 +185,10 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .sheet{height:calc(100% - env(safe-area-inset-top) - 14px)}
 .sh-foot{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 .aov{justify-content:flex-start;overflow:auto;padding:calc(env(safe-area-inset-top) + 10px) 10px calc(14px + env(safe-area-inset-bottom))}
-.aov>.asg:first-child{margin-top:auto}.tabs button.on{color:var(--tabon);background:var(--tabpill)}
+.aov>.asg:first-child{margin-top:auto}
+.tbox{margin-top:28px;padding:12px;border:1.5px dashed var(--line2);border-radius:18px}
+.trow{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center;margin-top:8px}
+.sseg button{font-size:var(--fn);min-height:44px}.tabs button.on{color:var(--tabon);background:var(--tabpill)}
 </style>
 <div class="phone" id="app"></div><span id="dt" aria-hidden="true" style="font:-apple-system-body;position:absolute;visibility:hidden;pointer-events:none">A</span>
 <script>{
@@ -311,7 +314,10 @@ function join(){return `<div class="pad jn"><div class="logo" aria-hidden="true"
  <label class="lbl" for="em">Work email</label><input id="em" type="email" autocomplete="email" value="marta.sousa@company.pt">
  <label class="lbl" for="cd">Join code from HR</label><input id="cd" autocomplete="off" value="TAGUS-24">
  <p class="err" id="er" role="alert"></p><button class="btn pri" onclick="A.join()">Join</button>
- <p class="fn mut priv"><i class="ti ti-lock" aria-hidden="true"></i> Your company sees your area, stop and booked times. Never your home address.</p></div>`}
+ <p class="fn mut priv"><i class="ti ti-lock" aria-hidden="true"></i> Your company sees your area, stop and booked times. Never your home address.</p>
+ <div class="tbox" role="group" aria-label="Test settings"><div class="fn mut" style="font-weight:600">Test settings</div>
+ <div class="trow"><span class="fn">Time</span><div class="seg sseg"><button class="${S.morning?'':'on'}" aria-pressed="${!S.morning}" onclick="A.setMorning(false)">Evening Before</button><button class="${S.morning?'on':''}" aria-pressed="${S.morning}" onclick="A.setMorning(true)">Morning of Ride</button></div></div>
+ <div class="trow"><span class="fn">Look</span><div class="seg sseg"><button class="${S.dark?'':'on'}" aria-pressed="${!S.dark}" onclick="A.setAp('light')">Light</button><button class="${S.dark?'on':''}" aria-pressed="${S.dark}" onclick="A.setAp('dark')">Dark</button></div></div></div></div>`}
 
 function mapScr(){const ds=dayStop(TOM),s=R[ds.r].stops[ds.s];
  return `<div class="mapscr" style="--mapb:${S.mapDet==='small'?220:410}px"><div class="map" id="mapc">${mapSVG(S.mapMode,{r:ds.r,s:ds.s})}</div>
@@ -459,7 +465,7 @@ function startBusSafe(){clearInterval(timer);startBus()}
 let taps=[];function tri(){const n=Date.now();taps=taps.filter(t=>n-t<700);taps.push(n);if(taps.length>=3){taps=[];S.test=true;render()}}
 function testH(){const J=[['join','Join'],['area','Starting point (setup)'],['home','Home'],['week','Weekly plan'],['pop','Change sheet for tomorrow'],['map','Map'],['summary','Summary']];
  return `<div class="aov" onclick="if(event.target===this)A.testOff()"><div class="asg" role="dialog" aria-label="Test controls"><div class="ash"><b>Test controls</b><p>For usability testing only. Open again by tapping a large title (or the card at the top of the map) three times.</p></div><button class="asb" onclick="A.tAp()">Appearance: ${S.ap==='light'?'Light':S.ap==='dark'?'Dark':'Same as iPhone'}</button><button class="asb" onclick="A.tMorning()">${S.morning?'Show Evening Before':'Show Morning of the Ride'}</button>${J.map(([j,l])=>`<button class="asb" onclick="A.tJump('${j}')">Go to ${l}</button>`).join('')}<button class="asb dan" onclick="location.reload()">Reset Prototype</button></div><div class="asg"><button class="asb cn" onclick="A.testOff()">Close</button></div></div>`}
-Object.assign(A,{tAp(){const o=['light','dark','auto'];S.ap=o[(o.indexOf(S.ap)+1)%3];S.dark=S.ap==='auto'?sysDark:S.ap==='dark';render()},testOff(){S.test=false;render()},tMorning(){S.test=false;A.morning()},tJump(j){S.test=false;A.jump(j)}});
+Object.assign(A,{setMorning(v){S.morning=v;render()},setAp(v){S.ap=v;S.dark=v==='dark';render()},tAp(){const o=['light','dark','auto'];S.ap=o[(o.indexOf(S.ap)+1)%3];S.dark=S.ap==='auto'?sysDark:S.ap==='dark';render()},testOff(){S.test=false;render()},tMorning(){S.test=false;A.morning()},tJump(j){S.test=false;A.jump(j)}});
 const fixedTheme=document.documentElement.dataset.theme;
 const mq=(q,fn)=>{try{const m=matchMedia(q);fn(m.matches);m.addEventListener('change',e=>{fn(e.matches);render()})}catch(e){}};
 S.ap='light';S.dark=false;let sysDark=false;mq('(prefers-color-scheme: dark)',v=>{sysDark=v;S.dark=S.ap==='auto'?v:S.ap==='dark'});mq('(prefers-contrast: more)',v=>S.hc=v);mq('(prefers-reduced-motion: reduce)',v=>S.rm=v);
