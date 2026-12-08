@@ -1,0 +1,476 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shuttle prototype for iPhone</title>
+<meta name="claude:search" content="Full-screen iPhone version of a company shuttle app prototype, made to open in Safari or from the Home Screen like an app. It follows the phone's text size, dark mode, increased contrast and reduce motion settings. Weekly ride plan, one-day change sheet, route map with a live bus and monthly savings; green rounded iOS style with sample data.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Shuttle"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#E2EEE5">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACT0lEQVR42u3dwXHCMBBA0bWGPkg3pBdSDsVQTkrhwDUJE8/I7K7eO+Ykyd9yAGO28/US8JNhCRAH4kAciANxIA7EgTgQB+IAcSAOxIE4EAfiQByIA3EgDhAH4kAciANxIA7EgTgQB+IAcSAOxIE4EAfiQByIgy5ORcf9fbvXGvDH12e5Rd5qPaS2XBOlKykTR4MsyiUylGFGVXeOflkU2kKGMszRS1kaxbHCtpF8psN6ma/LCi3iWG3bSDtrOwfioEEca15Tcs7dzoE4iO73c1S8K6LuddPOgTgQB+JAHIgDcSAOxIE4EAeIA3EgDsSBOBAH4kAciANxgDgQB+JAHIgDcSAOxIE4CI9gCM8vsHNYAsSBOBAH4kAciANxIA7EgThAHET337KPP5+J/pbP5zKMQRyvH5X//ONhhyfDGFxW/vcjCsf8xEKGMYhjz7rPPjYZxiCO/Ss+79hkGIM4EMe032uaceJmGIM4EAfiQByII2p8e2XG25QZxiAOxDHtxJ13ymYYgzj2r/jso5JhDOLYs+7HHJUMY5hkO18vDb4t3eN+jmzvoja52SfDCdrvCQBerVAqjtI3yHSatZ2DanGstnnknO+wXmbqskKvOFbYPDLPMeObYLHGQwTzpz+soxnV3jk6bSGFQvcPKdH8s5X3nqNdn6ts50AciANxIA7EgTgQB+JAHIgDovinstg5EAfiQByIA3GAOBAH4kAciANxIA7EgTgQB+IAcSAOxIE4EAfiQByIA3EgDhAH4kAciANxIA7EgTgQB+IAcfC7B2sxj3t7bJqIAAAAAElFTkSuQmCC">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>/* VOICE calm, reassuring, iOS-native
+IDEA a friendly companion that tells you when to leave, built with Apple HIG components
+PICTURE the countdown ring on Home inside an iPhone 17 frame
+COLOUR soft green ground, deep green action, route colours blue and orange; light, dark, increased contrast
+TYPE SF Pro Rounded (system rounded) with iOS text styles that scale; Figtree only as fallback off Apple devices */
+:root{color-scheme:light dark;--page:light-dark(#E2EEE5,#0B120E);--pageink:light-dark(#1F4D36,#DCEBE2);--pagemut:light-dark(#47705A,#9DB3A6);--pageline:light-dark(#9DBDA9,#3A5345);--pbrand:light-dark(#1F6B47,#5CC48E);--ponbrand:light-dark(#fff,#06200F);
+--font:ui-rounded,'SF Pro Rounded',-apple-system,BlinkMacSystemFont,'Figtree',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--pageink);font:16px/1.5 var(--font);overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{max-width:940px;margin:0 auto;padding:22px 16px 6px;text-align:center}
+.top h1{font:700 clamp(24px,4vw,34px)/1.08 var(--font);margin:0 0 6px;text-wrap:balance}
+.top p{margin:0 auto 12px;color:var(--pagemut);font-size:15px;max-width:660px}
+.jump,.tset{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.tset{margin-top:10px;font-size:13px;color:var(--pagemut)}
+.jump button,.tset button{font:600 13px var(--font);padding:8px 13px;min-height:40px;border-radius:99px;border:1.5px solid var(--pageline);background:transparent;color:var(--pageink);cursor:pointer}
+.jump button.on,.tset button.on{background:var(--pbrand);color:var(--ponbrand);border-color:var(--pbrand)}
+.jump .mo{border-style:dashed}.tset .lab{font-weight:700;margin-left:6px}
+.note2{font-size:13px;color:var(--pagemut);margin:10px auto 0!important}
+.wrap{display:flex;justify-content:center;padding:14px 12px 48px}
+</style></head><body>
+<style>
+.phone{--k:1;--b:calc(17px*var(--k));--cl:calc(16px*var(--k));--sh:calc(15px*var(--k));--fn:calc(13px*var(--k));--c1:calc(12px*var(--k));--c2:calc(11px*var(--k));--t3:calc(20px*var(--k));--t2:calc(22px*var(--k));--t1:calc(28px*var(--k));--lt:calc(34px*var(--k));
+--scr:#E2EEE5;--card:#F3F9F4;--ink:#1A3327;--mut:#4E6A5B;--line:#CFE0D5;--line2:#B3CDBC;--brand:#1F6B47;--onbrand:#fff;--acc:#1E7A4E;--onacc:#fff;--link:#1F6B47;--tabon:#1F6B47;--tabpill:#CDEAD7;
+--rL:#3270C8;--rS:#B54D24;--rLt:#E6EFFB;--rSt:#FBEBE3;--onr:#fff;--ok:#1F6B47;--okbg:#CDEAD7;--warn:#7A5200;--warnbg:#FFF0C9;--off:#566760;--offbg:#E3EBE5;--dan:#B42318;
+--segbg:#D3E5D9;--trk:#6F8A7A;--glass:rgba(233,243,236,.8);--glassedge:rgba(255,255,255,.6);--shadow:rgba(20,40,30,.2);--dim:rgba(0,0,0,.42);--grp:#F3F9F4;
+--land:#EDF3EB;--water:#C6E0EC;--road:#fff;--roadedge:#D5E2D8;--bridge:#1F6B47;--shield:#1F6B47;--onshield:#fff;--plabel:#557062;--wlabel:#3F6E99;--mestop:#1E7A4E;--mering:#fff;--sumic:#1E7A4E;
+width:402px;height:874px;border-radius:58px;border:11px solid #0d0d0d;background:var(--scr);position:relative;overflow:hidden;display:flex;flex-direction:column;color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.35);font:400 var(--b)/1.35 var(--font)}
+.phone.dark{--scr:#0E1712;--card:#18241D;--ink:#E6F0EA;--mut:#9DB3A6;--line:#26352C;--line2:#3A4D41;--brand:#5CC48E;--onbrand:#06200F;--acc:#3DBA78;--onacc:#06200F;--link:#5CC48E;--tabon:#7FDCA6;--tabpill:#1F3A2B;
+--rL:#6FA6F2;--rS:#EE8A5A;--rLt:#1A2840;--rSt:#3A2418;--onr:#07120C;--ok:#7FDCA6;--okbg:#173826;--warn:#F2C14E;--warnbg:#3A2E0F;--off:#9AAAA0;--offbg:#1E2A23;--dan:#FF8A80;
+--segbg:#1F2C24;--trk:#6C8878;--glass:rgba(30,44,36,.74);--glassedge:rgba(255,255,255,.1);--shadow:rgba(0,0,0,.55);--dim:rgba(0,0,0,.6);--grp:#22302A;
+--land:#16211A;--water:#1C3340;--road:#2A3A30;--roadedge:#101810;--bridge:#5CC48E;--shield:#2F6B4C;--plabel:#9DB3A6;--wlabel:#8DB8D8;--mestop:#3DBA78;--mering:#0E1712;--sumic:#5CC48E}
+.phone.hc{--mut:#33473C;--line:#A9C0B2;--line2:#6F8A7A;--off:#47564D;--trk:#4F6A5B;--glass:rgba(240,247,242,.97)}
+.phone.dark.hc{--mut:#C6D6CC;--line:#4A6052;--line2:#6E8A79;--off:#C0CEC5;--trk:#8AA596;--glass:rgba(24,36,29,.97)}
+.phone.rm *,.phone.rm *::before,.phone.rm *::after{transition:none!important;animation:none!important}
+@media(max-width:440px){.phone{width:100%;height:calc(100svh - 8px);border-radius:0;border:0;box-shadow:none}.wrap{padding:0}}
+.sb{height:46px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 6px;font:600 15px var(--font);flex:none}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;padding-bottom:112px}
+.scroll.fixed{overflow:hidden;padding:0}
+.phone *{scrollbar-width:none}.phone *::-webkit-scrollbar{display:none}
+.nb{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:44px;padding:0 8px;border-bottom:1px solid transparent}
+.nb.sc{background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom-color:var(--line)}
+.nb-t{font:600 var(--b)/1.2 var(--font);opacity:0;transition:opacity .15s;text-align:center}.nb.sc .nb-t{opacity:1}
+.nb-r{justify-self:end}
+.back{display:inline-flex;align-items:center;gap:0;background:none;border:0;color:var(--link);font:400 var(--b) var(--font);min-height:44px;padding:0 6px 0 0;cursor:pointer}.back i{font-size:calc(26px*var(--k))}
+.lt-pre{margin:2px 16px 0;font-size:var(--fn);color:var(--mut)}
+.lt{font:700 var(--lt)/1.15 var(--font);margin:0;padding:0 16px 10px}
+.pad{padding:16px}.pad0{padding:0 16px 16px}
+.mut{color:var(--mut)}.sub{font-size:var(--sh)}.fn{font-size:var(--fn)}.c{text-align:center;margin:8px 0 0}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border-radius:99px;border:0;font:600 var(--b) var(--font);cursor:pointer;padding:12px}
+button:focus-visible,.chip:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.btn:active,.chip:active,.pu:active,.day:active{filter:brightness(.92)}
+.pri{background:var(--acc);color:var(--onacc)}
+.sec{background:var(--okbg);color:var(--brand);margin-top:12px;min-height:44px;padding:8px 12px;font-size:var(--sh)}
+.dan{background:transparent;color:var(--dan);border:1.5px solid currentColor;margin-top:14px}
+.lnk{background:none;border:0;color:var(--link);font:600 var(--sh) var(--font);padding:0;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:4px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pill{display:inline-flex;align-items:center;gap:4px;font:700 var(--c1) var(--font);padding:4px 10px;border-radius:99px;white-space:nowrap}
+.rp{background:var(--rc);color:var(--onr)}.ok{background:var(--okbg);color:var(--ok)}
+.seg{display:flex;background:var(--segbg);border-radius:99px;padding:3px;gap:3px}
+.seg button{flex:1;min-height:44px;border:0;border-radius:99px;background:transparent;color:var(--mut);font:600 var(--sh) var(--font);cursor:pointer;line-height:1.15;padding:4px 6px}
+.seg button small{font-weight:400;font-size:var(--c1)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.lbl{display:block;font:600 var(--fn) var(--font);color:var(--mut);margin:16px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line2);background:var(--card);color:var(--ink);border-radius:16px;padding:6px 12px;font:600 var(--sh)/1.2 var(--font);text-align:left;min-height:48px;cursor:pointer}
+.chip small{display:block;font-weight:400;font-size:var(--c1);color:var(--mut)}
+.chip.sel{background:var(--rc);border-color:var(--rc);color:var(--onr)}.chip.sel small{color:var(--onr)}
+.chip.full{color:var(--off);text-decoration:line-through;cursor:not-allowed;border-style:dashed}
+.chip.few small{color:var(--warn);font-weight:700}
+.dot{width:13px;height:13px;border-radius:50%;border:3.5px solid var(--rc);flex:none;display:inline-block}
+.sq{width:13px;height:13px;border-radius:3px;background:var(--brand);flex:none;display:inline-block}
+.rdot{width:12px;height:12px;border-radius:50%;background:var(--rc);display:inline-block;flex:none}
+.tl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tl b{margin-left:auto;font:700 var(--t3) var(--font)}
+.tlv{width:3px;height:14px;background:var(--rc);margin-left:5px}
+.tkh{display:flex;align-items:center;gap:5px;font:600 var(--fn) var(--font);color:var(--mut);margin-bottom:6px}
+.tk2{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.hd{justify-content:space-between;margin-top:16px}.hd .lbl{margin:0;font:700 var(--t3) var(--font);color:var(--ink)}
+.days{display:flex;gap:6px}
+.day{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:16px;padding:8px 0;border:2px solid transparent;cursor:pointer;min-height:66px;background:var(--okbg);color:var(--brand);font-family:var(--font)}
+.day .dn{font:700 var(--sh) var(--font)}.day .dt{font:600 var(--c1) var(--font)}.day .dg{font:700 var(--c2) var(--font)}
+.day.past{background:var(--offbg);color:var(--off)}.day:disabled{cursor:default}
+.day.off{background:transparent;border:2px dashed var(--line2);color:var(--off)}
+.day.cx{background:var(--offbg);color:var(--dan)}
+.day.chg{background:var(--warnbg);color:var(--warn)}
+.day.tom{border-color:var(--brand)}
+.big .days{flex-direction:column}.big .day{flex-direction:row;justify-content:space-between;padding:10px 14px;gap:10px}
+.big .day .dn,.big .day .dt,.big .day .dg{font-size:var(--b)}
+input{width:100%;min-height:48px;border:1.5px solid var(--line2);border-radius:14px;background:var(--card);color:var(--ink);font:var(--b) var(--font);padding:0 12px}
+.err{color:var(--dan);font-size:var(--fn);margin:6px 0 0;min-height:4px}
+.jn{padding-top:36px}.jn .btn{margin-top:14px}.jn .lt{padding:0 0 6px}
+.logo{width:64px;height:64px;border-radius:18px;background:var(--brand);color:var(--onbrand);display:grid;place-items:center;font-size:34px;margin-bottom:18px}
+.priv{display:flex;gap:6px;margin-top:16px}
+.sw-row{justify-content:space-between;margin:12px 0;flex-wrap:nowrap}
+.sw{width:51px;height:31px;border-radius:99px;background:var(--trk);position:relative;border:0;cursor:pointer;flex:none}
+.sw::before{content:'';position:absolute;inset:-7px -4px}
+.sw::after{content:'';position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:left .15s}
+.sw.on{background:var(--acc)}.sw.on::after{left:22px}
+.wk-h,.wk{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
+.wk-h{font:600 var(--fn) var(--font);color:var(--mut);margin:8px 0 4px}.wk-h small{font-weight:400}
+.wk{margin-bottom:8px}
+.pu{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-height:44px;border:1px solid var(--line2);border-radius:12px;background:var(--card);color:var(--link);font:600 var(--b) var(--font);padding:4px 10px;cursor:pointer;text-align:left}
+.pu.none{color:var(--mut)}.pu i{font-size:calc(18px*var(--k));flex:none}.pul{display:none}
+.big .wk-h{display:none}.big .wk{grid-template-columns:1fr;margin-bottom:14px}.big .pul{display:block;font-size:var(--fn);color:var(--mut);font-weight:400}
+.map{background:var(--land)}.map svg{display:block;width:100%;height:100%}
+.map.setup{height:290px}.sheet .map.setup{height:240px;border-radius:16px;overflow:hidden;margin:12px 0}
+.mt{font-family:var(--font);font-weight:700;paint-order:stroke;stroke:var(--land);stroke-width:.6px}
+.mapscr{position:absolute;inset:0;background:var(--land)}
+#mapc{position:absolute;left:0;right:0;top:0;bottom:var(--mapb);touch-action:none;cursor:grab;transition:bottom .25s}
+#mapc:active{cursor:grabbing}
+.mtop{position:absolute;top:10px;left:12px;right:12px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.mtop>*{pointer-events:auto}
+.fromto{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:600 var(--sh) var(--font);padding:10px 12px;box-shadow:0 2px 6px var(--shadow)}
+.mtop .seg{box-shadow:0 2px 6px var(--shadow)}
+.recenter{align-self:flex-end;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--link);font-size:22px;cursor:pointer;box-shadow:0 2px 6px var(--shadow)}
+.msheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -4px 16px var(--shadow);display:flex;flex-direction:column;transition:height .25s;padding-bottom:96px}
+.msheet.det-small{height:250px}.msheet.det-mid{height:440px}.msheet.det-large{height:86%}
+.mgrab{flex:none;display:flex;justify-content:center;padding:4px 0 0;touch-action:none;cursor:grab}
+.grab{width:56px;height:22px;background:none;border:0;position:relative;cursor:pointer}
+.grab::after{content:'';position:absolute;left:10px;right:10px;top:8px;height:5px;border-radius:9px;background:var(--line2)}
+.mbody{flex:1;overflow:auto;padding:2px 16px 16px}
+.stl{margin:10px 0 12px;flex-wrap:wrap}
+.live{margin-top:12px;padding:12px}
+.stops{list-style:none;margin:0;padding:0}
+.stops li{display:flex;justify-content:space-between;gap:8px;padding:6px 0 6px 18px;border-left:3px solid var(--rc);position:relative;font-size:var(--sh)}
+.stops li::before{content:'';position:absolute;left:-7px;top:11px;width:11px;height:11px;border-radius:50%;background:var(--card);border:2px solid var(--rc)}
+.stops li.me{font-weight:700}.stops li.me::before{background:var(--mestop);border-color:var(--mering)}
+.sumg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;align-items:start}
+.big .sumg{grid-template-columns:1fr}
+.sum{display:flex;flex-direction:column;align-items:flex-start}
+.sum:last-child:nth-child(odd){grid-column:1/-1}
+.sic{font-size:calc(24px*var(--k));color:var(--sumic)}
+.sv{font:700 var(--t2)/1.1 var(--font);margin-top:6px}
+.howt{margin:4px 0 0;color:var(--ink);font-size:var(--fn)}
+.ov{position:absolute;inset:0;background:var(--dim);display:flex;align-items:flex-end;z-index:20}
+.sheet{background:var(--card);width:100%;height:calc(100% - 56px);border-radius:28px 28px 0 0;display:flex;flex-direction:column;transition:transform .25s}
+.sh-head{flex:none;touch-action:none;padding:10px 12px 2px;cursor:grab}
+.sh-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:44px}
+.sh-t{font:600 var(--b)/1.2 var(--font);margin:0;text-align:center}
+.sh-body{flex:1;overflow:auto;padding:4px 18px 18px}
+.sh-foot{flex:none;padding:10px 18px 30px;border-top:1px solid var(--line)}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--segbg);color:var(--ink);font-size:20px;cursor:pointer;display:grid;place-items:center}
+.done{text-align:center;padding-top:36px}
+.okic{width:64px;height:64px;border-radius:50%;background:var(--okbg);color:var(--ok);display:grid;place-items:center;font-size:34px;margin:0 auto 12px}
+.done h3{font:700 var(--t3) var(--font);margin:0}.done p{margin:8px 0}
+.aov{position:absolute;inset:0;z-index:40;background:var(--dim);display:flex;flex-direction:column;justify-content:flex-end;padding:0 10px 28px}
+.asg{background:var(--grp);border-radius:16px;overflow:hidden;margin-top:8px}
+.ash{padding:14px 16px;text-align:center;font-size:var(--fn);color:var(--mut)}.ash b{display:block;font-weight:600}.ash p{margin:4px 0 0}
+.asb{display:block;width:100%;min-height:56px;border:0;border-top:1px solid var(--line);background:none;font:400 calc(19px*var(--k)) var(--font);color:var(--link);cursor:pointer;padding:8px}
+.asg .asb:first-child{border-top:0}.asb.dan{color:var(--dan);margin:0}.asb.cn{font-weight:600}
+.mov{position:absolute;inset:0;z-index:35}
+.menu{position:absolute;z-index:36;background:var(--card);border-radius:14px;box-shadow:0 12px 40px var(--shadow);border:1px solid var(--line);overflow:hidden}
+.menu button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;border:0;background:none;color:var(--ink);font:400 var(--b) var(--font);padding:0 14px;text-align:left;cursor:pointer}
+.menu button+button{border-top:1px solid var(--line)}.menu .hide{visibility:hidden}.menu small{margin-left:auto;color:var(--mut);font-size:var(--fn)}
+.hC{margin:0 16px;background:var(--card);border-radius:28px;padding:18px;border:1px solid var(--line)}
+.cTop{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ring{width:96px;height:96px;flex:none}.ring .rb{fill:none;stroke:var(--okbg);stroke-width:9}.ring .rf{fill:none;stroke:var(--acc);stroke-width:9;stroke-linecap:round}
+.ring text{font:700 30px var(--font);fill:var(--ink)}
+.sun{width:72px;height:72px;border-radius:50%;background:var(--okbg);color:var(--brand);display:grid;place-items:center;font-size:36px;flex:none}
+.cbig{font:700 var(--t1)/1.1 var(--font);color:var(--brand)}
+.ctk{margin-top:14px;padding:14px;border-radius:18px;background:var(--scr)}
+.nor .cbig{color:var(--ink)}
+.tabs{position:absolute;left:16px;right:16px;bottom:20px;z-index:10;display:flex;gap:2px;padding:5px;border-radius:99px;background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);border:1px solid var(--glassedge);box-shadow:0 8px 24px var(--shadow)}
+.tabs button{flex:1;min-height:54px;border:0;border-radius:99px;background:none;color:var(--mut);font:600 11px var(--font);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer}
+.tabs button i{font-size:24px}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;margin:0}
+body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+.phone,.phone{width:100%;height:100%;height:100dvh;border:0;border-radius:0;box-shadow:none;padding-top:env(safe-area-inset-top)}
+button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.scroll{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+.tabs{bottom:max(14px,env(safe-area-inset-bottom))}
+.msheet{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.sheet{height:calc(100% - env(safe-area-inset-top) - 14px)}
+.sh-foot{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.aov{justify-content:flex-start;overflow:auto;padding:calc(env(safe-area-inset-top) + 10px) 10px calc(14px + env(safe-area-inset-bottom))}
+.aov>.asg:first-child{margin-top:auto}
+html,body{background:#cfdcd2!important}.phone{max-width:430px;margin:0 auto;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 12px 40px rgba(0,0,0,.18)}
+.tbox{margin-top:28px;padding:12px;border:1.5px dashed var(--line2);border-radius:18px}
+.trow{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center;margin-top:8px}
+.sseg button{font-size:var(--fn);min-height:44px}.tabs button.on{color:var(--tabon);background:var(--tabpill)}
+</style>
+<div class="phone" id="app"></div><span id="dt" aria-hidden="true" style="font:-apple-system-body;position:absolute;visibility:hidden;pointer-events:none">A</span>
+<script>{
+const W=['7:20','7:50','8:20'],H=['17:10','18:10','19:30'];
+const DAYS=['Mon','Tue','Wed','Thu','Fri'],FULL=['Monday','Tuesday','Wednesday','Thursday','Friday'],DATE=[7,8,9,10,11];
+const R={
+ L:{name:'Lumiar',area:'Lisbon north',mins:55,roads:'CRIL and A5',
+  stops:[{n:'Lumiar metro',o:0,pi:0,lab:[8,-4,'start']},{n:'Telheiras metro',o:8,pi:1,lab:[0,16,'middle']},{n:'Carnide metro',o:15,pi:2,lab:[-9,-6,'end']}],
+  path:[[250,85],[228,98],[200,96],[190,130],[188,170],[196,200],[150,203],[100,205],[62,206]],seats:{w:[0,6,2],h:[7,3,9]}},
+ S:{name:'Setúbal',area:'South bank',mins:60,roads:'A2, Ponte 25 de Abril and A5',
+  stops:[{n:'Setúbal station',o:0,pi:0,lab:[-12,4,'end']},{n:'Fogueteiro station',o:25,pi:2,lab:[10,4,'start']},{n:'Almada (Pragal)',o:35,pi:4,lab:[10,4,'start']}],
+  path:[[325,415],[300,380],[272,330],[245,295],[228,268],[215,250],[215,228],[200,212],[150,203],[100,205],[62,206]],seats:{w:[5,1,8],h:[4,0,6]}}};
+const CO=[62,206];
+const ROADS=[
+ {n:'A5',p:[[225,185],[196,200],[150,203],[100,205],[40,208],[-60,211]],l:[128,198]},
+ {n:'CRIL',p:[[300,110],[240,113],[205,113],[190,130],[188,170],[196,200],[212,226]],l:[166,150]},
+ {n:'A2',p:[[215,252],[228,268],[245,295],[272,330],[300,380],[318,450]],l:[226,312]},
+ {n:'A12',p:[[338,150],[340,240],[341,295],[333,350],[325,415]],l:[352,392]}];
+const RIVER='M-200 238 L80 236 L150 232 L205 228 L240 222 L280 200 L320 170 L370 150 L600 140 L600 310 L360 300 L320 280 L285 262 L250 252 L215 250 L150 256 L80 262 L-200 268Z';
+const TOM=1,K={d:1,l:1.35,ax:1.65};
+function dynK(){try{const t=document.getElementById('dt');if(!t||!CSS.supports('font','-apple-system-body'))return 1;return Math.max(.82,Math.min(2.4,parseFloat(getComputedStyle(t).fontSize)/17))}catch(e){return 1}}
+const tm=s=>{const[a,b]=s.split(':').map(Number);return a*60+b};
+const f=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const S={scr:'join',route:'L',stop:1,plan:[{w:1,h:1},{w:1,h:1},null,{w:1,h:1},{w:1,h:1}],over:{3:{w:2,h:1}},same:false,mapMode:'mine',dir:'w',view:{z:1,cx:null,cy:null},mapDet:'mid',
+ modal:null,ask:null,menu:null,draft:null,saved:false,morning:false,how:{},usual:{w:1,h:1},areaFrom:null,ts:'d',dark:false,hc:false,rm:false,_vb:null,_busP:null};
+try{S.rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const th=document.documentElement.dataset.theme;S.dark=th?th==='dark':matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}
+for(const r of Object.values(R))for(const s of r.stops)s.p0=r.path[s.pi];
+const off=v=>!v||(v.w==null&&v.h==null);
+const eff=d=>(d in S.over)?S.over[d]:S.plan[d];
+const dayStop=d=>{const v=eff(d);return v&&v.r!=null?{r:v.r,s:v.s}:{r:S.route,s:S.stop}};
+const rt=()=>R[S.route],st=()=>rt().stops[S.stop];
+const atW=(r,si,i)=>f(tm(W[i])+R[r].stops[si].o);
+const arrW=(r,i)=>f(tm(W[i])+R[r].mins);
+const atH=(r,si,i)=>f(tm(H[i])+R[r].mins-R[r].stops[si].o);
+const seatTxt=n=>n==0?'Full':n<=2?`${n} left`:`${n} seats`;
+const dName=d=>`${FULL[d]} ${DATE[d]} Dec`;
+const cum=p=>{const c=[0];for(let i=1;i<p.length;i++)c.push(c[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));return c};
+const ptAt=(p,c,d)=>{for(let i=1;i<p.length;i++){if(d<=c[i]){const t=(d-c[i-1])/(c[i]-c[i-1]||1);return[p[i-1][0]+(p[i][0]-p[i-1][0])*t,p[i-1][1]+(p[i][1]-p[i-1][1])*t]}}return p[p.length-1]};
+const bb=(pts,pad)=>{const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);const x=Math.min(...xs)-pad,y=Math.min(...ys)-pad;return{x,y,w:Math.max(...xs)+pad+70-x,h:Math.max(...ys)+pad-y}};
+const BOX={L:bb(R.L.path,34),S:bb(R.S.path,34),all:bb([...R.L.path,...R.S.path],30)};
+let timer=null,savedT=null;
+const app=document.getElementById('app');
+
+function nav(title,o={}){return `<div class="nb" id="nb"><div>${o.back?`<button class="back" onclick="${o.fn}"><i class="ti ti-chevron-left" aria-hidden="true"></i>${o.back}</button>`:''}</div><div class="nb-t" aria-hidden="true">${title}</div><div class="nb-r"></div></div>${o.pre?`<p class="lt-pre">${o.pre}</p>`:''}<h1 class="lt">${title}</h1>`}
+function routePill(n){return `<span class="pill rp"><i class="ti ti-bus" aria-hidden="true"></i> ${n} route</span>`}
+function ticket(){const v=eff(TOM),ds=dayStop(TOM),r=ds.r,si=ds.s;
+ return{label:(S.morning?'Today · ':'Tomorrow · ')+`${DAYS[TOM]} ${DATE[TOM]} Dec`,off:off(v),sn:R[r].stops[si].n,rn:R[r].name,r,
+ w:v&&v.w!=null?{at:atW(r,si,v.w),arr:arrW(r,v.w)}:null,h:v&&v.h!=null?{dep:H[v.h],at:atH(r,si,v.h)}:null}}
+function tkRows(t){return `<div class="tkh"><i class="ti ti-briefcase" aria-hidden="true"></i> To work</div>${t.w?`<div class="tl"><span class="dot"></span>${t.sn}<b>${t.w.at}</b></div><div class="tlv"></div><div class="tl"><span class="sq"></span>Company<b>${t.w.arr}</b></div>`:'<div class="sub mut">No ride to work booked</div>'}
+ <div class="tk2"><div class="tkh"><i class="ti ti-home" aria-hidden="true"></i> Home</div>${t.h?`<div class="tl"><span class="sq"></span>Company<b>${t.h.dep}</b></div><div class="tlv"></div><div class="tl"><span class="dot"></span>${t.sn}<b>${t.h.at}</b></div>`:'<div class="sub mut">No ride home booked</div>'}</div>`}
+function hero(t){if(t.off)return `<div class="hC nor"><div class="sub mut">${t.label}</div><div class="cbig">No ride booked</div><p class="sub mut">Use the button below to add a ride for this day.</p></div>`;
+ const leave=t.w?f(tm(t.w.at)-8):null,mo=S.morning&&t.w;
+ const ring=mo?`<svg class="ring" viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="38" class="rb"/><circle cx="46" cy="46" r="38" class="rf" stroke-dasharray="${(12/30*238.8).toFixed(1)} 238.8" transform="rotate(-90 46 46)"/><text x="46" y="57" text-anchor="middle">12</text></svg>`:`<div class="sun" aria-hidden="true"><i class="ti ti-${t.w?'sunrise':'moon'}"></i></div>`;
+ const main=mo?`<div class="sub">Leave in</div><div class="cbig">12 min</div><div class="sub mut">8 min walk to ${t.sn}</div>`:t.w?`<div class="sub">${t.label}</div><div class="cbig">Leave at ${leave}</div><div class="sub mut">8 min walk · bus ${t.w.at} at ${t.sn}</div>`:`<div class="sub">${t.label}</div><div class="cbig">${t.h.dep} home</div>`;
+ return `<div class="hC" style="--rc:var(--r${t.r})"><div class="cTop">${ring}<div>${main}</div></div><div class="pills">${routePill(t.rn)}</div><div class="ctk">${tkRows(t)}</div><button class="lnk" onclick="A.go('map')">See on Map <i class="ti ti-chevron-right" aria-hidden="true"></i></button></div>`}
+function strip(){return `<div class="days">${DAYS.map((n,d)=>{const v=eff(d),chg=d in S.over;let cls='day',time='',tag='',state;
+ if(d<TOM){cls+=' past';tag='Done';state='done'}
+ else if(off(v)){cls+=chg?' cx':' off';tag=chg?'Cancelled':'Off';state=chg?'cancelled':'no ride'}
+ else{const ds=dayStop(d);time=v.w!=null?atW(ds.r,ds.s,v.w):'Home only';if(chg){cls+=' chg';tag='Changed'}state=chg?'changed':'booked'}
+ if(d==TOM)cls+=' tom';const closed=S.morning&&d===TOM,dis=d<TOM||closed;
+ const lab=`${FULL[d]} ${DATE[d]} December${d==TOM?(S.morning?', today':', tomorrow'):''}, ${state}${time?(v.w!=null?', bus at '+time:', home trip only'):''}${closed?', changes closed':''}`;
+ return `<button class="${cls}" ${dis?'disabled':''} onclick="A.openDay(${d})" aria-label="${lab}"><span class="dn">${n}</span><span class="dt">${time||'&nbsp;'}</span><span class="dg">${tag?(tag==='Done'?'<i class="ti ti-check" aria-hidden="true"></i> ':'')+tag:'&nbsp;'}</span></button>`}).join('')}</div>`}
+function home(){const t=ticket();
+ const btn=S.morning?`<button class="btn pri" onclick="A.go('map')"><i class="ti ti-map-2" aria-hidden="true"></i> See Where the Bus Is</button><p class="fn mut c">Changes for today closed at 21:00 yesterday.</p>`
+ :`<button class="btn pri" onclick="A.openDay(${TOM})">${t.off?'Add a Ride Tomorrow':'Change or Cancel Tomorrow'}</button><p class="fn mut c">Open until 21:00 tonight</p>`;
+ return `${nav('Home')}${hero(t)}<div class="pad">${btn}<div class="row hd"><h2 class="lbl">This Week</h2><button class="lnk" onclick="A.go('week')">Edit Plan</button></div>${strip()}</div>`}
+
+function getD(d,k){if(d==='all'){const b=S.draft.plan.find(v=>!off(v));return b?(b[k]??null):null}return (S.draft.plan[d]||{})[k]??null}
+function tLab(k,i){return i==null?'No Ride':(k=='w'?atW(S.route,S.stop,i):H[i])}
+function pu(d,k){const v=getD(d,k),txt=tLab(k,v);return `<button class="pu ${v==null?'none':''}" id="pu-${d}-${k}" aria-haspopup="menu" aria-label="${d==='all'?'Monday to Friday':FULL[d]}, ${k=='w'?'to work':'home'}: ${txt}" onclick="A.menu('${d}','${k}')"><span><span class="pul">${k=='w'?'To work':'Home'}</span>${txt}</span><i class="ti ti-selector" aria-hidden="true"></i></button>`}
+function week(){const s=st(),dr=S.draft;
+ return `${nav('Weekly Plan')}<div class="pad0"><p class="sub mut" style="margin:0 0 12px">Your usual times. They repeat every week.</p>
+ <div class="card"><div class="fn mut">Starting point</div><div class="row" style="margin-top:4px"><span class="dot"></span><b>${s.n}</b><span style="margin-left:auto">${routePill(rt().name)}</span></div><button class="btn sec" onclick="A.changeStart()"><i class="ti ti-map-pin" aria-hidden="true"></i> Change Starting Point</button></div>
+ <div class="row card sw-row"><span id="swl">Same times every day</span><button class="sw ${dr.same?'on':''}" role="switch" aria-checked="${dr.same}" aria-labelledby="swl" onclick="A.same()"></button></div>
+ <div class="wk-h"><span></span><span>To work<br><small>at ${s.n}</small></span><span>Home<br><small>from Company</small></span></div>
+ ${dr.same?`<div class="wk"><b>Mon–Fri</b>${pu('all','w')}${pu('all','h')}</div>`:DAYS.map((n,d)=>`<div class="wk"><b>${n}</b>${pu(d,'w')}${pu(d,'h')}</div>`).join('')}
+ <button class="btn pri" style="margin-top:14px" onclick="A.savePlan()" aria-live="polite">${S.saved?'<i class="ti ti-check" aria-hidden="true"></i> Saved':'Save Weekly Plan'}</button></div>`}
+function menuH(){const m=S.menu,cur=getD(m.d,m.k);const opts=[0,1,2].map(i=>({i,l:tLab(m.k,i),sub:m.k=='w'?'':''})).concat([{i:null,l:'No Ride'}]);
+ return `<div class="mov" onclick="A.menuClose()"></div><div class="menu" role="menu" style="left:${m.x}px;top:${m.y}px;width:${m.w}px">${opts.map(o=>`<button role="menuitemradio" aria-checked="${cur===o.i}" onclick="A.menuPick(${o.i})"><i class="ti ti-check ${cur===o.i?'':'hide'}" aria-hidden="true"></i>${o.l}</button>`).join('')}</div>`}
+
+function mapSVG(mode,o={}){
+ const rk=o.r??S.route,si=o.s??S.stop,sp0=R[rk].stops[si];
+ const b0=mode==='all'?BOX.all:BOX[rk];const base=mode==='setup'?b0:{x:b0.x-b0.w*.1,y:b0.y-b0.h*.12,w:b0.w*1.2,h:b0.h*1.24};
+ const z=mode==='setup'?1:S.view.z;const w=base.w/z,h=base.h/z;
+ let cx=mode==='setup'?null:S.view.cx,cy=mode==='setup'?null:S.view.cy;
+ if(cx==null){cx=z>1?sp0.p0[0]:base.x+base.w/2;cy=z>1?sp0.p0[1]:base.y+base.h/2}
+ const x=cl(cx-w/2,base.x,base.x+base.w-w),y=cl(cy-h/2,base.y,base.y+base.h-h);
+ if(mode!=='setup')S._vb={x,y,w,h};
+ const k=w/340,fs=n=>(n*k).toFixed(2),line=p=>p.map(q=>q.join(',')).join(' ');
+ let s=`<svg viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of the ${mode==='all'?'two routes':R[rk].name+' route'}, your stop ${sp0.n}">`;
+ s+=`<rect x="-600" y="-600" width="1800" height="1800" fill="var(--land)"/><path d="${RIVER}" fill="var(--water)"/>`;
+ s+=ROADS.map(r=>`<polyline points="${line(r.p)}" fill="none" stroke="var(--roadedge)" stroke-width="${fs(5)}" stroke-linejoin="round"/><polyline points="${line(r.p)}" fill="none" stroke="var(--road)" stroke-width="${fs(3)}" stroke-linejoin="round"/>`).join('');
+ s+=`<line x1="215" y1="225" x2="215" y2="253" stroke="var(--bridge)" stroke-width="${fs(4)}"/><line x1="340" y1="160" x2="341" y2="296" stroke="var(--bridge)" stroke-width="${fs(4)}"/>`;
+ const tx=(t,X,Y,c,sz,a='start')=>`<text x="${X}" y="${Y}" font-size="${fs(sz)}" fill="${c}" text-anchor="${a}" class="mt">${t}</text>`;
+ s+=tx('Tejo',110,253,'var(--wlabel)',13)+tx('Lisboa',262,150,'var(--plabel)',14)+tx('Oeiras',40,188,'var(--plabel)',12)+tx('Almada',186,286,'var(--plabel)',12,'end')+tx('Ponte 25 de Abril',221,243,'var(--wlabel)',9)+tx('Ponte Vasco da Gama',346,215,'var(--wlabel)',9);
+ s+=ROADS.map(r=>`<g><rect x="${r.l[0]-9*k}" y="${r.l[1]-7*k}" width="${18*k+r.n.length*3*k}" height="${12*k}" rx="${2*k}" fill="var(--shield)"/>${tx(r.n,r.l[0]-6*k,r.l[1]+2.5*k,'var(--onshield)',9)}</g>`).join('');
+ const routes=mode==='all'?['L','S']:[rk];
+ routes.forEach(q=>{const r=R[q],mine=q===rk;
+  s+=`<polyline points="${line(r.path)}" fill="none" stroke="var(--r${q})" stroke-width="${fs(mine?9:6)}" opacity="${mine?.22:.12}" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${line(r.path)}" fill="none" stroke="var(--r${q})" stroke-width="${fs(mine?4.5:3)}" opacity="${mine?1:.6}" stroke-linecap="round" stroke-linejoin="round"/>`});
+ routes.forEach(q=>{R[q].stops.forEach((sp,i)=>{const p=sp.p0,me=q===rk&&i===si;
+  const click=o.tap?`onclick="${o.tap}(${i})" style="cursor:pointer" role="button" aria-label="${sp.n}"`:'';
+  s+=`<g ${click}><circle cx="${p[0]}" cy="${p[1]}" r="${fs(18)}" fill="transparent"/>${me?`<circle cx="${p[0]}" cy="${p[1]}" r="${fs(10)}" fill="var(--mestop)" stroke="var(--mering)" stroke-width="${fs(3)}"/>`:`<circle cx="${p[0]}" cy="${p[1]}" r="${fs(6)}" fill="var(--card)" stroke="var(--r${q})" stroke-width="${fs(3)}"/>`}${tx(sp.n,p[0]+sp.lab[0]*k,p[1]+sp.lab[1]*k,'var(--ink)',me?12:11,sp.lab[2])}</g>`;
+  if(me&&mode!=='setup'){const t=ticket();const lab=`Your stop${t.w?' · '+t.w.at:''}`;const pw=(lab.length*6.2+12)*k;const bx=sp.lab[2]==='start'?p[0]-14*k-pw:p[0]+14*k,by=sp.lab[2]==='middle'?p[1]-26*k:p[1]-24*k;
+   s+=`<g><rect x="${bx}" y="${by}" width="${pw}" height="${17*k}" rx="${4*k}" fill="var(--brand)"/>${tx(lab,bx+6*k,by+12*k,'var(--onbrand)',10.5)}</g>`}})});
+ s+=`<rect x="${CO[0]-10*k}" y="${CO[1]-10*k}" width="${20*k}" height="${20*k}" rx="${4*k}" fill="var(--brand)"/><text x="${CO[0]}" y="${CO[1]+4.5*k}" font-size="${fs(12)}" text-anchor="middle" fill="var(--onbrand)" class="mt">C</text>${tx('Company',CO[0],CO[1]+24*k,'var(--ink)',12,'middle')}`;
+ if(mode!=='setup'&&S.dir==='w'&&ticket().w){const bp=S._busP||R[rk].path[0];s+=`<g id="bus" transform="translate(${bp[0]} ${bp[1]})"><circle r="${fs(9)}" fill="var(--r${rk})" stroke="#fff" stroke-width="${fs(2.5)}"/><text y="${3.5*k}" font-size="${fs(10)}" text-anchor="middle" fill="#fff" class="mt">B</text></g>`}
+ return s+'</svg>'}
+
+function routeSeg(cur,fn){return `<div class="seg" role="group" aria-label="Area">${['L','S'].map(q=>`<button class="${cur===q?'on':''}" aria-pressed="${cur===q}" onclick="${fn}('${q}')">${R[q].name}<small> · ${R[q].area}</small></button>`).join('')}</div>`}
+function area(){const r=rt(),s=st(),edit=S.areaFrom==='week';
+ return `${edit?nav('Starting Point',{back:'Weekly Plan',fn:'A.areaBack()'}):nav('Where Do You Start?',{pre:'Step 2 of 2'})}
+ <div class="pad0"><p class="sub mut" style="margin:0 0 12px">Choose your area, then tap your pickup point on the map.</p>${routeSeg(S.route,'A.route')}</div>
+ <div class="map setup">${mapSVG('setup',{r:S.route,s:S.stop,tap:'A.tapStop'})}</div>
+ <div class="pad"><div class="card"><div class="row"><span class="dot"></span><b>${s.n}</b></div><div class="fn mut">${r.mins-s.o} min to Company · via ${r.roads}</div>
+ ${edit?'':`<h2 style="margin:16px 0 0;font:700 var(--t3) var(--font)">Your Usual Times</h2>
+ <div class="lbl">To work · bus at ${s.n}</div><div class="chips" role="group" aria-label="Usual time to work">${W.map((x,i)=>uChip('w',i,atW(S.route,S.stop,i))).join('')}${uChip('w',null,'No Ride')}</div>
+ <div class="lbl">Home · bus from Company</div><div class="chips" role="group" aria-label="Usual time home">${H.map((x,i)=>uChip('h',i,x)).join('')}${uChip('h',null,'No Ride')}</div>`}</div>
+ <p class="fn mut">${edit?'Your weekly plan keeps the same departures; times shown are at your new stop.':'Used for every day of your weekly plan. You can change days later.'}</p>
+ <button class="btn pri" onclick="A.saveArea()">${edit?'Save Starting Point':'Save and Continue'}</button></div>`}
+function uChip(k,i,label){const sel=S.usual[k]===i;return `<button class="chip ${sel?'sel':''}" aria-pressed="${sel}" onclick="A.usual('${k}',${i})">${label}<small>${sel?'<i class="ti ti-check" aria-hidden="true"></i> Usual':'&nbsp;'}</small></button>`}
+function join(){return `<div class="pad jn"><div class="logo" aria-hidden="true"><i class="ti ti-bus"></i></div><h1 class="lt">Company Shuttle</h1><p class="mut sub">A seat on the minibus from your area to work. Plan your week once, change any day.</p>
+ <label class="lbl" for="em">Work email</label><input id="em" type="email" autocomplete="email" value="marta.sousa@company.pt">
+ <label class="lbl" for="cd">Join code from HR</label><input id="cd" autocomplete="off" value="TAGUS-24">
+ <p class="err" id="er" role="alert"></p><button class="btn pri" onclick="A.join()">Join</button>
+ <p class="fn mut priv"><i class="ti ti-lock" aria-hidden="true"></i> Your company sees your area, stop and booked times. Never your home address.</p>
+ <div class="tbox" role="group" aria-label="Test settings"><div class="fn mut" style="font-weight:600">Test settings</div>
+ <div class="trow"><span class="fn">Time</span><div class="seg sseg"><button class="${S.morning?'':'on'}" aria-pressed="${!S.morning}" onclick="A.setMorning(false)">Evening Before</button><button class="${S.morning?'on':''}" aria-pressed="${S.morning}" onclick="A.setMorning(true)">Morning of Ride</button></div></div>
+ <div class="trow"><span class="fn">Look</span><div class="seg sseg"><button class="${S.dark?'':'on'}" aria-pressed="${!S.dark}" onclick="A.setAp('light')">Light</button><button class="${S.dark?'on':''}" aria-pressed="${S.dark}" onclick="A.setAp('dark')">Dark</button></div></div></div></div>`}
+
+function mapScr(){const ds=dayStop(TOM),s=R[ds.r].stops[ds.s];
+ return `<div class="mapscr" style="--mapb:${S.mapDet==='small'?220:410}px"><div class="map" id="mapc">${mapSVG(S.mapMode,{r:ds.r,s:ds.s})}</div>
+ <div class="mtop"><div class="fromto card"><span class="dot"></span>${s.n}<i class="ti ti-arrow-right" aria-hidden="true"></i><span class="sq"></span>Company</div>
+ <div class="seg" role="group" aria-label="Map view"><button class="${S.mapMode==='mine'?'on':''}" aria-pressed="${S.mapMode==='mine'}" onclick="A.mode('mine')">My Route</button><button class="${S.mapMode==='all'?'on':''}" aria-pressed="${S.mapMode==='all'}" onclick="A.mode('all')">All Routes</button></div>
+ <button class="recenter" aria-label="Recenter map" onclick="A.recenter()"><i class="ti ti-current-location"></i></button></div>
+ <div class="msheet det-${S.mapDet}" id="msh"><div class="mgrab" id="mgr"><button class="grab" aria-label="Resize panel, now ${S.mapDet==='mid'?'half':S.mapDet}" onclick="A.mdet()"></button></div><div class="mbody">${mSheet(ds)}</div></div></div>`}
+function mSheet(ds){const r=R[ds.r],s=r.stops[ds.s],v=eff(TOM)||{};let status,times;
+ if(S.dir==='w'){const di=v.w??1;times=r.stops.map((sp,i)=>({n:sp.n,t:atW(ds.r,i,di),me:i===ds.s})).concat([{n:'Company',t:arrW(ds.r,di)}]);
+  status=`<span class="pill ok"><i class="ti ti-check" aria-hidden="true"></i> On time</span><span class="sub">${ds.s>0?`Your ${atW(ds.r,ds.s,di)} bus reaches you in <b id="bm">${s.o} min</b>`:`Your ${W[di]} bus leaves on time`}</span>`}
+ else{const di=v.h??1;times=[{n:'Company',t:H[di]}].concat(r.stops.map((sp,i)=>({n:sp.n,t:atH(ds.r,i,di),me:i===ds.s})).reverse());
+  status=`<span class="pill ok"><i class="ti ti-clock" aria-hidden="true"></i> Scheduled</span><span class="sub">Leaves Company at ${H[di]}</span>`}
+ return `<div class="row" style="flex-wrap:nowrap"><span class="rdot"></span><b>${r.name} Route</b><span class="sub mut" style="margin-left:auto;white-space:nowrap">${r.mins-s.o} min</span></div><div class="fn mut">Via ${r.roads}</div>
+ <div class="row stl">${status}</div>
+ <div class="seg" role="group" aria-label="Direction"><button class="${S.dir==='w'?'on':''}" aria-pressed="${S.dir==='w'}" onclick="A.dir('w')">To Work</button><button class="${S.dir==='h'?'on':''}" aria-pressed="${S.dir==='h'}" onclick="A.dir('h')">Home</button></div>
+ <div class="live card"><ol class="stops">${times.map(x=>`<li class="${x.me?'me':''}"><span>${x.n}${x.me?' · your stop':''}</span><b>${x.t}</b></li>`).join('')}</ol></div>`}
+
+const HOW=[
+ {ic:'road',v:'748 km',l:'Not driven',h:'34 rides × 22 km, the road distance from Telheiras metro to Company. Only rides you took count.'},
+ {ic:'gas-station',v:'€134',l:'Fuel and tolls saved',h:'Fuel: 748 km × 6.5 L per 100 km × €1.75 a litre = €85. Tolls: 34 A5 trips × €1.45 = €49. Your car and prices may differ.'},
+ {ic:'leaf',v:'93 kg less',l:'CO₂',h:'Car: 748 km × 150 g per km = 112 kg. Your share of the minibus: 748 km × 300 g per km ÷ 12 riders = 19 kg. Difference: 93 kg. An estimate, not a measurement.'}];
+function summary(){return `${nav('This Month',{pre:'November 2026'})}<div class="pad0"><div class="sumg">${HOW.map((x,i)=>`<div class="card sum"><i class="ti ti-${x.ic} sic" aria-hidden="true"></i><div class="sv">${x.v}</div><div class="sub mut">${x.l}</div><button class="lnk" aria-expanded="${!!S.how[i]}" onclick="A.how(${i})">How We Count This <i class="ti ti-chevron-${S.how[i]?'up':'down'}" aria-hidden="true"></i></button>${S.how[i]?`<p class="howt">${x.h}</p>`:''}</div>`).join('')}</div></div>`}
+
+function modal(){const m=S.modal;
+ const head=(lead,title)=>`<div class="sh-head" id="shh"><div class="sh-bar"><div>${lead}</div><h2 class="sh-t">${title}</h2><div></div></div></div>`;
+ let h='',body,foot,rk=m.r;
+ if(m.step==='done'){body=`<div class="done"><div class="okic" aria-hidden="true"><i class="ti ti-check"></i></div><h3>${m.title}</h3>${m.lines.map(l=>`<p>${l}</p>`).join('')}<p class="sub mut">Your weekly plan stays the same.</p></div>`;foot=`<button class="btn pri" onclick="A.close()">Done</button>`}
+ else if(m.step==='stop'){rk=m.pr;const r=R[m.pr],s=r.stops[m.ps];h=head(`<button class="back" onclick="A.stopBack()"><i class="ti ti-chevron-left" aria-hidden="true"></i>Back</button>`,'Pickup Point');
+  body=`<p class="sub mut" style="margin-top:0">Only for ${dName(m.d)}. Your usual stop stays the same.</p>${routeSeg(m.pr,'A.pickRoute')}<div class="map setup">${mapSVG('setup',{r:m.pr,s:m.ps,tap:'A.tapPick'})}</div><div class="card"><div class="row"><span class="dot"></span><b>${s.n}</b></div><div class="fn mut">${r.mins-s.o} min to Company · via ${r.roads}</div></div>`;
+  foot=`<button class="btn pri" onclick="A.usePick()">Use for This Day Only</button>`}
+ else{const d=m.d,r=R[m.r],s=r.stops[m.s],orig=eff(d)||{},od=dayStop(d),sameStop=m.r===od.r&&m.s===od.s;
+  const chip=(k,i)=>{const n=r.seats[k][i],mine=sameStop&&orig[k]===i,sel=m[k]===i,full=n==0&&!mine,lab=k=='w'?atW(m.r,m.s,i):H[i];
+   return `<button class="chip ${sel?'sel':''} ${full?'full':''} ${!mine&&n>0&&n<=2?'few':''}" aria-pressed="${sel}" ${full?`aria-disabled="true" aria-label="${lab}, full"`:`onclick="A.pickT('${k}',${i})"`}>${lab}<small>${mine?'Your seat':seatTxt(n)}</small></button>`};
+  const no=k=>`<button class="chip ${m[k]==null?'sel':''}" aria-pressed="${m[k]==null}" onclick="A.pickT('${k}',null)">No Ride<small>&nbsp;</small></button>`;
+  h=head(`<button class="x" aria-label="Cancel" onclick="A.tryClose()"><i class="ti ti-x" aria-hidden="true"></i></button>`,'Change or Cancel');
+  body=`<p class="sub mut" style="margin-top:0;text-align:center">${dName(d)} only${d==TOM?' · open until 21:00 tonight':''}</p>
+  <div class="lbl">Pickup point · this day only</div><div class="card row" style="padding:10px 12px;flex-wrap:nowrap"><span class="dot"></span><b>${s.n}</b><span class="fn mut" style="margin-left:auto;text-align:right">${r.name}${m.r===S.route&&m.s===S.stop?' · usual':''}</span></div><button class="btn sec" onclick="A.dayStart()"><i class="ti ti-map-pin" aria-hidden="true"></i> Change Pickup Point</button>
+  <div class="lbl">To work · times at ${s.n}</div><div class="chips">${W.map((x,i)=>chip('w',i)).join('')}${no('w')}</div>
+  <div class="lbl">Home · from Company</div><div class="chips">${H.map((x,i)=>chip('h',i)).join('')}${no('h')}</div>
+  ${!off(orig)?`<button class="btn dan" onclick="A.askCancel()">Cancel the Whole Day</button>`:''}`;
+  foot=`<button class="btn pri" onclick="A.saveDay()">Save Change</button>`}
+ return `<div class="ov" id="ov" onclick="if(event.target===this)A.tryClose()"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Change or cancel ${dName(m.d)}" style="--rc:var(--r${rk})">${h}<div class="sh-body" id="shb">${body}</div><div class="sh-foot">${foot}</div></div></div>`}
+function askH(){const q=S.ask;return `<div class="aov" onclick="if(event.target===this)A.askNo()"><div class="asg" role="alertdialog" aria-label="${q.title||q.msg}"><div class="ash">${q.title?`<b>${q.title}</b>`:''}${q.msg?`<p>${q.msg}</p>`:''}</div>${q.acts.map((a,i)=>`<button class="asb ${a.st||''}" style="border-top:1px solid var(--line)" onclick="A.askDo(${i})">${a.l}</button>`).join('')}</div><div class="asg"><button class="asb cn" onclick="A.askNo()">${q.cancel}</button></div></div>`}
+
+function tabs(){const T=[['home','home','Home'],['week','calendar-week','Week'],['map','map-2','Map'],['summary','leaf','Summary']];
+ return `<nav class="tabs" aria-label="Tabs">${T.map(([k,i,l])=>`<button class="${S.scr===k?'on':''}" onclick="A.go('${k}')" aria-current="${S.scr===k?'page':'false'}"><i class="ti ti-${i}" aria-hidden="true"></i>${l}</button>`).join('')}</nav>`}
+
+const SCR={join,area,home,week,map:mapScr,summary};
+let lastKey='';
+function render(reset){clearInterval(timer);
+ const sc0=document.getElementById('sc'),shb0=document.getElementById('shb');
+ const key=S.scr+'|'+(S.areaFrom||''),mkey=S.modal?S.modal.step+S.modal.d:'';
+ const keepS=!reset&&key===lastKey,y0=sc0?sc0.scrollTop:0,y1=shb0&&mkey===render.mk?shb0.scrollTop:0;lastKey=key;render.mk=mkey;
+ app.className='phone'+(S.dark?' dark':'')+(S.hc?' hc':'')+(S.rm?' rm':'')+(dynK()>1.2?' big':'');
+ app.style.setProperty('--k',dynK());
+ const rk=S.scr==='map'?dayStop(TOM).r:S.route;app.style.setProperty('--rc',`var(--r${rk})`);
+ app.innerHTML=`<div class="scroll ${S.scr==='map'?'fixed':''}" id="sc">${SCR[S.scr]()}</div>${['home','week','map','summary'].includes(S.scr)?tabs():''}${S.modal?modal():''}${S.menu?menuH():''}${S.ask?askH():''}${S.test?testH():''}`;
+ document.querySelectorAll('#app .lt,#app .fromto').forEach(el=>el.addEventListener('click',tri));
+ const sc=document.getElementById('sc'),nb=document.getElementById('nb');
+ if(keepS)sc.scrollTop=y0;const shb=document.getElementById('shb');if(shb&&y1)shb.scrollTop=y1;
+ if(nb){const u=()=>nb.classList.toggle('sc',sc.scrollTop>30);sc.onscroll=u;u()}
+ syncHeader();
+ if(S.scr==='map'){hookMap();hookMSheet();startBus()}
+ if(S.modal&&S.modal.step!=='done')hookSheet()}
+function syncHeader(){}
+
+function drawMap(){const mc=document.getElementById('mapc');if(!mc)return;const ds=dayStop(TOM);mc.innerHTML=mapSVG(S.mapMode,{r:ds.r,s:ds.s})}
+function hookMap(){const mc=document.getElementById('mapc');if(!mc)return;const P=new Map();let g=null;
+ const snap=()=>({vb:{...S._vb},pts:[...P.values()].map(p=>[...p]),z:S.view.z});
+ const sc=()=>{const r=mc.getBoundingClientRect();return Math.max(S._vb.w/r.width,S._vb.h/r.height)};
+ const ds2=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+ mc.addEventListener('pointerdown',e=>{try{mc.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,[e.clientX,e.clientY]);g=snap()});
+ mc.addEventListener('pointermove',e=>{if(!P.has(e.pointerId)||!g)return;P.set(e.pointerId,[e.clientX,e.clientY]);const pts=[...P.values()];
+  if(pts.length===1&&g.pts.length===1){const k=sc();S.view.cx=g.vb.x+g.vb.w/2-(pts[0][0]-g.pts[0][0])*k;S.view.cy=g.vb.y+g.vb.h/2-(pts[0][1]-g.pts[0][1])*k;drawMap()}
+  else if(pts.length>=2&&g.pts.length>=2){S.view.z=cl(g.z*ds2(pts[0],pts[1])/(ds2(g.pts[0],g.pts[1])||1),1,4);S.view.cx=g.vb.x+g.vb.w/2;S.view.cy=g.vb.y+g.vb.h/2;drawMap()}});
+ const up=e=>{P.delete(e.pointerId);g=snap();if(S._vb){S.view.cx=S._vb.x+S._vb.w/2;S.view.cy=S._vb.y+S._vb.h/2}};
+ mc.addEventListener('pointerup',up);mc.addEventListener('pointercancel',up);
+ const zoomBy=fz=>{const v=S._vb;S.view.cx=v.x+v.w/2;S.view.cy=v.y+v.h/2;S.view.z=cl(S.view.z*fz,1,4);drawMap()};
+ mc.addEventListener('wheel',e=>{e.preventDefault();zoomBy(e.deltaY<0?1.2:1/1.2)},{passive:false});
+ mc.addEventListener('dblclick',()=>zoomBy(1.7))}
+function hookMSheet(){const gr=document.getElementById('mgr'),sh=document.getElementById('msh');if(!gr)return;let y0=null,h0=0,moved=false;
+ gr.addEventListener('pointerdown',e=>{y0=e.clientY;h0=sh.offsetHeight;moved=false});
+ gr.addEventListener('pointermove',e=>{if(y0==null)return;const dy=e.clientY-y0;if(!moved&&Math.abs(dy)>6){moved=true;sh.style.transition='none';try{gr.setPointerCapture(e.pointerId)}catch(_){}}if(moved)sh.style.height=cl(h0-dy,200,app.clientHeight*.9)+'px'});
+ gr.addEventListener('pointerup',e=>{if(y0==null)return;const dy=e.clientY-y0;y0=null;sh.style.transition='';sh.style.height='';
+  if(!moved)return;const order=['small','mid','large'];let i=order.indexOf(S.mapDet);i=cl(i+(dy<-40?1:dy>40?-1:0),0,2);if(Math.abs(dy)>260)i=dy<0?2:0;S.mapDet=order[i];render()});
+ gr.addEventListener('pointerleave',()=>{if(!moved)y0=null})}
+function hookSheet(){const hd=document.getElementById('shh'),sh=document.getElementById('sheet');if(!hd)return;let y0=null;
+ hd.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;y0=e.clientY;try{hd.setPointerCapture(e.pointerId)}catch(_){}sh.style.transition='none'});
+ hd.addEventListener('pointermove',e=>{if(y0==null)return;sh.style.transform=`translateY(${Math.max(0,e.clientY-y0)}px)`});
+ const end=e=>{if(y0==null)return;const dy=e.clientY-y0;y0=null;sh.style.transition='';sh.style.transform='';if(dy>110)A.tryClose()};
+ hd.addEventListener('pointerup',end);hd.addEventListener('pointercancel',end)}
+function startBus(){if(S.dir!=='w'||!document.getElementById('bus'))return;const ds=dayStop(TOM),r=R[ds.r],c=cum(r.path),sp=r.stops[ds.s],dS=c[sp.pi];
+ const place=fr=>{const p=ptAt(r.path,c,ds.s>0?fr*dS:0);S._busP=p;const b=document.getElementById('bus');if(b)b.setAttribute('transform',`translate(${p[0]} ${p[1]})`);const bm=document.getElementById('bm');if(bm)bm.textContent=`${Math.max(1,Math.ceil(sp.o*(1-fr)))} min`};
+ if(S.rm){place(.45);return}const t0=Date.now();place(0);timer=setInterval(()=>place(((Date.now()-t0)%14000)/14000),120)}
+function dirty(m){const o=m.o;return m.w!==o.w||m.h!==o.h||m.r!==o.r||m.s!==o.s}
+
+window.A={
+ go(s){S.scr=s;S.modal=null;S.menu=null;S.ask=null;S.saved=false;if(s==='week')S.draft={plan:S.plan.map(v=>v?{...v}:null),same:S.same};if(s==='map'){S.view={z:1,cx:null,cy:null};S._busP=null}render(true)},
+ join(){const e=document.getElementById('em').value.trim(),c=document.getElementById('cd').value.trim(),er=document.getElementById('er');
+  if(!/@company\.pt$/i.test(e)){er.textContent='Use your work email ending in @company.pt.';return}if(c.length<4){er.textContent='Enter the code HR gave you.';return}S.areaFrom=null;A.go('area')},
+ route(k){S.route=k;S.stop=1;render()},
+ tapStop(i){S.stop=i;render()},
+ usual(k,i){S.usual[k]=i;render()},
+ changeStart(){S.areaFrom='week';S.areaOrig={route:S.route,stop:S.stop};S.scr='area';render(true)},
+ areaBack(){const o=S.areaOrig;if(o){S.route=o.route;S.stop=o.stop}S.areaFrom=null;S.scr='week';render(true)},
+ saveArea(){if(S.areaFrom==='week'){S.areaFrom=null;S.scr='week';render(true);return}const v={w:S.usual.w,h:S.usual.h};S.plan=S.plan.map(p=>off(p)?p:(off(v)?null:{...v}));A.go('home')},
+ openDay(d){if(d<TOM||(S.morning&&d===TOM))return;const v=eff(d)||{},ds=dayStop(d);const w=v.w??null,h=v.h??null;S.modal={d,w,h,r:ds.r,s:ds.s,o:{w,h,r:ds.r,s:ds.s},step:'edit'};render()},
+ pickT(k,i){S.modal[k]=i;render()},
+ pickS(rk,i){const m=S.modal,od=dayStop(m.d),same=rk===od.r&&i===od.s;m.r=rk;m.s=i;if(!same)['w','h'].forEach(k=>{if(m[k]!=null&&R[rk].seats[k][m[k]]==0)m[k]=null})},
+ dayStart(){const m=S.modal;m.step='stop';m.pr=m.r;m.ps=m.s;render()},
+ pickRoute(k){const m=S.modal;m.pr=k;m.ps=k===m.r?m.s:1;render()},
+ tapPick(i){S.modal.ps=i;render()},
+ usePick(){const m=S.modal;A.pickS(m.pr,m.ps);m.step='edit';render()},
+ stopBack(){S.modal.step='edit';render()},
+ tryClose(){const m=S.modal;if(!m)return;if(m.step!=='done'&&dirty(m)){S.ask={msg:`Discard your changes to ${dName(m.d)}?`,acts:[{l:'Discard Changes',st:'dan',fn:()=>A.close()}],cancel:'Keep Editing'};render();return}A.close()},
+ close(){S.modal=null;S.ask=null;render()},
+ askCancel(){const d=S.modal.d;S.ask={title:`Cancel rides on ${dName(d)}?`,msg:'Your seats go back to colleagues, so you may not get them again.',acts:[{l:'Cancel Rides',st:'dan',fn:()=>A.cancelDay()}],cancel:'Keep Rides'};render()},
+ askDo(i){const fn=S.ask.acts[i].fn;S.ask=null;fn()},
+ askNo(){S.ask=null;render()},
+ saveDay(){const m=S.modal,d=m.d,old=eff(d);const home=m.r===S.route&&m.s===S.stop;
+  const nv=(m.w==null&&m.h==null)?null:(home?{w:m.w,h:m.h}:{w:m.w,h:m.h,r:m.r,s:m.s});
+  const key=v=>off(v)?'null':JSON.stringify([v.w??null,v.h??null,v.r??S.route,v.s??S.stop]);const changed=key(old)!==key(nv);
+  if(key(nv)===key(S.plan[d]))delete S.over[d];else S.over[d]=nv;
+  S.modal={step:'done',d,r:m.r,title:changed?(off(nv)?`${dName(d)} cancelled`:`${dName(d)} updated`):'Nothing changed',lines:home||off(nv)||!changed?[]:[`Pickup at ${R[m.r].stops[m.s].n} for this day only.`]};render()},
+ cancelDay(){const m=S.modal,d=m.d;if(off(S.plan[d]))delete S.over[d];else S.over[d]=null;S.modal={step:'done',d,r:m.r,title:`${dName(d)} cancelled`,lines:[]};render()},
+ same(){S.draft.same=!S.draft.same;S.saved=false;render()},
+ menu(d,k){const b=document.getElementById(`pu-${d}-${k}`),a=app.getBoundingClientRect(),r=b.getBoundingClientRect(),kk=dynK();
+  const w=Math.min(Math.max(r.width,170),a.width-24),mh=4*44*kk+8;let x=cl(r.left-a.left,12,a.width-w-12),y=r.bottom-a.top+6;if(y+mh>a.height-110)y=Math.max(50,r.top-a.top-mh-6);
+  S.menu={d:d==='all'?'all':+d,k,x,y,w};render()},
+ menuClose(){S.menu=null;render()},
+ menuPick(i){const m=S.menu,dr=S.draft;
+  if(m.d==='all'){const b=dr.plan.find(v=>!off(v))||{w:null,h:null};const v={w:b.w??null,h:b.h??null};v[m.k]=i;dr.plan=DAYS.map(()=>off(v)?null:{...v})}
+  else{const v={w:null,h:null,...(dr.plan[m.d]||{})};v[m.k]=i;dr.plan[m.d]=off(v)?null:v}
+  S.menu=null;S.saved=false;render()},
+ savePlan(){const dr=S.draft;if(dr.same){const b=dr.plan.find(v=>!off(v))||null;dr.plan=DAYS.map(()=>off(b)?null:{w:b.w??null,h:b.h??null})}
+  S.plan=dr.plan.map(v=>v?{...v}:null);S.same=dr.same;S.saved=true;render();clearTimeout(savedT);savedT=setTimeout(()=>{S.saved=false;if(S.scr==='week')render()},1800)},
+ mode(m){S.mapMode=m;S.view={z:1,cx:null,cy:null};render()},
+ recenter(){S.view={z:1,cx:null,cy:null};drawMap();startBusSafe()},
+ mdet(){const o=['mid','large','small'];S.mapDet=o[(o.indexOf(S.mapDet)+1)%3];render()},
+ dir(d){S.dir=d;render()},
+ how(i){S.how[i]=!S.how[i];render()},
+ jump(j){if(j==='pop'){S.morning=false;A.go('home');A.openDay(TOM);return}if(j==='area')S.areaFrom=null;A.go(j)},
+ morning(){S.morning=!S.morning;S.modal=null;render()}};
+function startBusSafe(){clearInterval(timer);startBus()}
+let taps=[];function tri(){const n=Date.now();taps=taps.filter(t=>n-t<700);taps.push(n);if(taps.length>=3){taps=[];S.test=true;render()}}
+function testH(){const J=[['join','Join'],['area','Starting point (setup)'],['home','Home'],['week','Weekly plan'],['pop','Change sheet for tomorrow'],['map','Map'],['summary','Summary']];
+ return `<div class="aov" onclick="if(event.target===this)A.testOff()"><div class="asg" role="dialog" aria-label="Test controls"><div class="ash"><b>Test controls</b><p>For usability testing only. Open again by tapping a large title (or the card at the top of the map) three times.</p></div><button class="asb" onclick="A.tAp()">Appearance: ${S.ap==='light'?'Light':S.ap==='dark'?'Dark':'Same as iPhone'}</button><button class="asb" onclick="A.tMorning()">${S.morning?'Show Evening Before':'Show Morning of the Ride'}</button>${J.map(([j,l])=>`<button class="asb" onclick="A.tJump('${j}')">Go to ${l}</button>`).join('')}<button class="asb dan" onclick="location.reload()">Reset Prototype</button></div><div class="asg"><button class="asb cn" onclick="A.testOff()">Close</button></div></div>`}
+Object.assign(A,{setMorning(v){S.morning=v;render()},setAp(v){S.ap=v;S.dark=v==='dark';render()},tAp(){const o=['light','dark','auto'];S.ap=o[(o.indexOf(S.ap)+1)%3];S.dark=S.ap==='auto'?sysDark:S.ap==='dark';render()},testOff(){S.test=false;render()},tMorning(){S.test=false;A.morning()},tJump(j){S.test=false;A.jump(j)}});
+const fixedTheme=document.documentElement.dataset.theme;
+const mq=(q,fn)=>{try{const m=matchMedia(q);fn(m.matches);m.addEventListener('change',e=>{fn(e.matches);render()})}catch(e){}};
+S.ap='light';S.dark=false;let sysDark=false;mq('(prefers-color-scheme: dark)',v=>{sysDark=v;S.dark=S.ap==='auto'?v:S.ap==='dark'});mq('(prefers-contrast: more)',v=>S.hc=v);mq('(prefers-reduced-motion: reduce)',v=>S.rm=v);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+addEventListener('resize',()=>{if(S.menu){S.menu=null;render()}});
+render(true);
+}</script></body></html>
